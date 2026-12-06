@@ -23,6 +23,17 @@
   ],
   "plugins": [
     {
+      "name": "guest-post-budget",
+      "source": "./skills/guest-post-budget",
+      "description": "Compare public guest post quotes for selected domains and find sites within a placement budget.",
+      "version": "1.0.0",
+      "repository": "https://github.com/ReScienceLab/opc-skills",
+      "license": "Apache-2.0",
+      "category": "seo",
+      "keywords": ["seo", "guest-posts", "budget"],
+      "strict": true
+    },
+    {
       "name": "requesthunt",
       "source": "./skills/requesthunt",
       "description": "Generate user demand research reports from real user feedback. Scrape and analyze feature requests, complaints, and questions from Reddit, X, and GitHub.",

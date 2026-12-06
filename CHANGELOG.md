@@ -20,6 +20,7 @@ Each skill maintains its own independent version. Use this matrix to understand 
 | **twitter** | 1.0.0 | - | - |
 | **producthunt** | 1.0.0 | - | - |
 | **seo-geo** | 1.0.0 | twitter, reddit | twitter ≥1.0.0, reddit ≥1.0.0 |
+| **guest-post-budget** | 1.0.0 | - | - |
 | **archive** | 1.1.0 | - | - |
 
 **Key Points:**
@@ -31,6 +32,10 @@ Each skill maintains its own independent version. Use this matrix to understand 
 ---
 
 ## [Unreleased]
+
+### guest-post-budget
+
+- Add a standalone workflow for comparing public placement quotes and finding sites within a budget.
 
 ## Released Versions
 

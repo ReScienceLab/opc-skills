@@ -7,6 +7,37 @@
   "logo": "https://raw.githubusercontent.com/ReScienceLab/opc-skills/main/website/opc-logo.svg",
   "skills": [
     {
+      "name": "guest-post-budget",
+      "version": "1.0.0",
+      "description": "Compare public guest post quotes for selected domains and find sites within a placement budget.",
+      "logo": "https://raw.githubusercontent.com/ReScienceLab/opc-skills/main/skill-logos/seo-geo.svg",
+      "icon": "search",
+      "color": "10B981",
+      "triggers": ["guest post prices", "placement budget", "compare guest post quotes"],
+      "dependencies": {},
+      "auth": { "required": false, "type": null, "keys": [] },
+      "install": {
+        "user": {
+          "claude": "npx skills add ReScienceLab/opc-skills --skill guest-post-budget -a claude",
+          "droid": "npx skills add ReScienceLab/opc-skills --skill guest-post-budget -a droid",
+          "opencode": "npx skills add ReScienceLab/opc-skills --skill guest-post-budget -a opencode",
+          "codex": "npx skills add ReScienceLab/opc-skills --skill guest-post-budget -a codex"
+        },
+        "project": {
+          "claude": "npx skills add ReScienceLab/opc-skills --skill guest-post-budget",
+          "droid": "npx skills add ReScienceLab/opc-skills --skill guest-post-budget",
+          "cursor": "npx skills add ReScienceLab/opc-skills --skill guest-post-budget",
+          "opencode": "npx skills add ReScienceLab/opc-skills --skill guest-post-budget",
+          "codex": "npx skills add ReScienceLab/opc-skills --skill guest-post-budget"
+        }
+      },
+      "commands": [],
+      "links": {
+        "github": "https://github.com/ReScienceLab/opc-skills/tree/main/skills/guest-post-budget",
+        "example": "https://github.com/ReScienceLab/opc-skills/blob/main/skills/guest-post-budget/examples/sample-shortlists.md"
+      }
+    },
+    {
       "name": "seo-geo",
       "version": "1.0.0",
       "description": "SEO & GEO (Generative Engine Optimization) for websites. Optimize for AI search engines (ChatGPT, Perplexity, Gemini, Copilot, Claude) and traditional search (Google, Bing). Includes Princeton GEO research methods for +40% AI visibility.",

@@ -1,0 +1,12 @@
+{
+  "name": "guest-post-budget",
+  "version": "1.0.0",
+  "description": "Compare public guest post quotes for selected domains and find sites within a placement budget.",
+  "author": {
+    "name": "WeCookHub"
+  },
+  "repository": "https://github.com/ReScienceLab/opc-skills",
+  "license": "Apache-2.0",
+  "keywords": ["seo", "guest-posts", "budget"],
+  "skills": ["./SKILL.md"]
+}

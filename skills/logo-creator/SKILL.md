@@ -11,7 +11,7 @@ Create professional logos through AI image generation with an iterative design p
 
 **Generation API key (choose one provider):**
 - `GEMINI_API_KEY` - Existing default via [Google AI Studio](https://aistudio.google.com/apikey)
-- `ATLASCLOUD_API_KEY` - Optional Atlas Cloud provider via the [Atlas Cloud console](https://www.atlascloud.ai/console/api-keys)
+- `ATLASCLOUD_API_KEY` - Optional Atlas Cloud provider via the [Atlas Cloud console](https://www.atlascloud.ai/console/api-keys?utm_source=github&utm_medium=link&utm_campaign=opc-skills)
 
 **Optional post-processing API keys:**
 - `REMOVE_BG_API_KEY` - Get from [remove.bg](https://www.remove.bg/api)

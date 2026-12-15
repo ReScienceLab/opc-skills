@@ -208,7 +208,7 @@
           },
           {
             "env": "ATLASCLOUD_API_KEY",
-            "url": "https://www.atlascloud.ai/console/api-keys",
+            "url": "https://www.atlascloud.ai/console/api-keys?utm_source=github&utm_medium=link&utm_campaign=opc-skills",
             "optional": true
           },
           {

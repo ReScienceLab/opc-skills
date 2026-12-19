@@ -1,18 +1,29 @@
 ---
 name: twitter
-description: Search and retrieve content from Twitter/X. Get user info, tweets, replies, followers, communities, spaces, and trends via twitterapi.io. Use when user mentions Twitter, X, or tweets.
+description: Search and retrieve content from Twitter/X. Get user info, tweets, replies, followers, communities and trends with an explicitly configured provider. Use when user mentions Twitter, X, or tweets.
 ---
 
 # Twitter/X Skill
 
-Get user profiles, tweets, replies, followers/following, communities, spaces, and trends from Twitter/X via twitterapi.io.
+Search Twitter/X and read profiles, posts, replies, followers, communities and trends. Available commands depend on the provider.
 
 ## Prerequisites
 
-Set API key in `~/.zshrc`:
+[TwitterAPI.io discontinued its API](https://twitterapi.io/) on December 19, 2026.
+The original configuration uses `TWITTERAPI_API_KEY` and can return HTTP 410.
+To use compatible read endpoints, select the provider explicitly and set a new
+key in your environment. Never reuse the previous provider's key.
+
 ```bash
-export TWITTERAPI_API_KEY="your_api_key"
+export TWITTER_PROVIDER=blipbird
+export BLIPBIRD_API_KEY="your_new_api_key"
 ```
+
+This sends queries to `https://api.blipbird.com/twitter`. Test keys return
+sample data. Live reads can incur charges. See the [endpoint compatibility table](https://blipbird.com/docs/twitterapi-io).
+The commands `get_space.py`, `get_user_about.py` and `search_community_tweets.py`
+are unavailable with this provider. Use `get_community_tweets.py` for one community.
+There is no automatic failover. Unset `TWITTER_PROVIDER` to restore the original routing.
 
 **Quick Check**:
 ```bash
@@ -91,9 +102,3 @@ python3 scripts/search_tweets.py "AI filter:media"
 # Minimum engagement
 python3 scripts/search_tweets.py "AI min_faves:1000"
 ```
-
-## API: twitterapi.io
-- Base URL: https://api.twitterapi.io/twitter
-- Auth: X-API-Key header
-- Pricing: ~$0.15-0.18/1k requests
-- Docs: https://docs.twitterapi.io/

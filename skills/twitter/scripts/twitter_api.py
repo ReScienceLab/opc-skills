@@ -1,24 +1,50 @@
 #!/usr/bin/env python3
 """
-Twitter API wrapper using twitterapi.io
+Twitter API wrapper for compatible read endpoints
 """
 import urllib.request
 import urllib.parse
 import json
 import sys
-from credential import get_twitter_api_key
+from credential import PROVIDERS, get_twitter_api_key, twitter_provider
 
-API_BASE = "https://api.twitterapi.io/twitter"
+
+def _blipbird_response(endpoint: str, result: dict) -> dict:
+    """Adapt envelopes to the command scripts without discarding pagination."""
+    if result.get("status") == "error":
+        raise SystemExit("error: " + str(result.get("msg") or result.get("message") or "request failed"))
+    if endpoint == "user/last_tweets" and isinstance(result.get("data"), dict):
+        result["tweets"] = result["data"]["tweets"]
+    elif endpoint == "community/info":
+        result["data"] = result["community_info"]
+    elif endpoint == "community/moderators" and "members" in result:
+        result["moderators"] = result["members"]
+    elif endpoint == "article" and result.get("article"):
+        article = result["article"]
+        result["data"] = {**article, "content": "\n".join(
+            block.get("text", "") for block in article.get("contents", [])
+        )}
+    return result
 
 
 def api_get(endpoint: str, params: dict = None) -> dict:
-    """Make GET request to twitterapi.io"""
+    """Send a request only to the explicitly selected service."""
+    provider = twitter_provider()
+    base, key_name = PROVIDERS[provider]
     api_key = get_twitter_api_key()
     if not api_key:
-        print("error: TWITTERAPI_API_KEY not set", file=sys.stderr)
-        sys.exit(1)
-    
-    url = f"{API_BASE}/{endpoint}"
+        raise SystemExit(f"error: {key_name} not set")
+
+    if provider == "blipbird":
+        if endpoint in {"space", "user_about", "community/get_tweets_from_all_community"}:
+            raise SystemExit(f"error: {endpoint} is not supported by {provider}")
+        if endpoint == "community":
+            endpoint = "community/info"
+        if endpoint.startswith("community/") and params and "communityId" in params:
+            params = dict(params)
+            params["community_id"] = params.pop("communityId")
+
+    url = f"{base}/{endpoint}"
     if params:
         filtered = {k: v for k, v in params.items() if v is not None}
         if filtered:
@@ -27,8 +53,12 @@ def api_get(endpoint: str, params: dict = None) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "X-API-Key": api_key})
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
-            return json.loads(resp.read().decode())
+            result = json.loads(resp.read().decode())
+            return _blipbird_response(endpoint, result) if provider == "blipbird" else result
     except urllib.error.HTTPError as e:
+        if e.code == 410 and provider == "twitterapi.io":
+            print("error: HTTP 410 - twitterapi.io discontinued service. See SKILL.md for migration.", file=sys.stderr)
+            sys.exit(1)
         error_body = e.read().decode()
         print(f"error: HTTP {e.code} - {error_body}", file=sys.stderr)
         sys.exit(1)

@@ -397,7 +397,7 @@
     {
       "name": "twitter",
       "version": "1.0.0",
-      "description": "Search and retrieve content from Twitter/X. Get user info, tweets, replies, followers, communities, spaces, and trends via twitterapi.io.",
+      "description": "Search Twitter/X and read profiles, posts, replies, followers, communities and trends with a configured API key.",
       "logo": "https://raw.githubusercontent.com/ReScienceLab/opc-skills/main/skill-logos/twitter.svg",
       "icon": "x",
       "color": "000000",
@@ -412,9 +412,9 @@
         "type": "api_key",
         "keys": [
           {
-            "env": "TWITTERAPI_API_KEY",
-            "url": "https://twitterapi.io",
-            "note": "~$0.15-0.18/1k requests"
+            "env": "BLIPBIRD_API_KEY",
+            "url": "https://blipbird.com/dashboard/keys",
+            "note": "For the optional Blipbird backend, also set TWITTER_PROVIDER=blipbird. See the skill for supported commands."
           }
         ]
       },
@@ -442,7 +442,7 @@
       ],
       "links": {
         "github": "https://github.com/ReScienceLab/opc-skills/tree/main/skills/twitter",
-        "docs": "https://docs.twitterapi.io/"
+        "docs": "https://github.com/ReScienceLab/opc-skills/blob/main/skills/twitter/SKILL.md"
       }
     },
     {

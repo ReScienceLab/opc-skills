@@ -1,0 +1,25 @@
+{
+  "name": "groundsocial",
+  "version": "1.0.0",
+  "description": "Search and read public social data from 80+ platforms (Reddit, X, TikTok, Instagram, YouTube, LinkedIn, Bluesky, Hacker News and more) via the Groundsocial API.",
+  "author": {
+    "name": "Shivansh Mehendiratta"
+  },
+  "homepage": "https://github.com/ReScienceLab/opc-skills/tree/main/skills/groundsocial",
+  "repository": "https://github.com/ReScienceLab/opc-skills",
+  "license": "MIT",
+  "keywords": [
+    "social-media",
+    "reddit",
+    "twitter",
+    "tiktok",
+    "youtube",
+    "market-research"
+  ],
+  "skills": [
+    "./SKILL.md"
+  ],
+  "commands": [
+    "./scripts/"
+  ]
+}

@@ -177,6 +177,25 @@
         "ai-visibility"
       ],
       "strict": true
+    },
+    {
+      "name": "groundsocial",
+      "source": "./skills/groundsocial",
+      "description": "Search and read public social data from 80+ platforms (Reddit, X, TikTok, Instagram, YouTube, LinkedIn, Bluesky, Hacker News and more) via the Groundsocial API.",
+      "version": "1.0.0",
+      "homepage": "https://opc.dev/skills/groundsocial",
+      "repository": "https://github.com/ReScienceLab/opc-skills",
+      "license": "MIT",
+      "category": "social-media",
+      "keywords": [
+        "social-media",
+        "reddit",
+        "twitter",
+        "tiktok",
+        "youtube",
+        "api"
+      ],
+      "strict": true
     }
   ]
 }

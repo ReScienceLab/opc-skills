@@ -538,6 +538,62 @@
       "links": {
         "github": "https://github.com/ReScienceLab/opc-skills/tree/main/skills/archive"
       }
+    },
+    {
+      "name": "groundsocial",
+      "version": "1.0.0",
+      "description": "Search and read public social data from 80+ platforms (Reddit, X, TikTok, Instagram, YouTube, LinkedIn, Bluesky, Hacker News and more) via the Groundsocial API.",
+      "logo": "https://raw.githubusercontent.com/ReScienceLab/opc-skills/main/skill-logos/groundsocial.svg",
+      "icon": "users",
+      "color": "111111",
+      "triggers": [
+        "social media",
+        "social listening",
+        "reddit",
+        "twitter",
+        "X",
+        "tiktok",
+        "youtube",
+        "instagram",
+        "linkedin",
+        "market research",
+        "competitor research"
+      ],
+      "dependencies": {},
+      "auth": {
+        "required": true,
+        "type": "api_key",
+        "keys": [
+          {
+            "env": "GROUNDSOCIAL_API_KEY",
+            "url": "https://groundsocial.dev/app/sign-in"
+          }
+        ]
+      },
+      "install": {
+        "user": {
+          "claude": "npx skills add ReScienceLab/opc-skills --skill groundsocial -a claude",
+          "droid": "npx skills add ReScienceLab/opc-skills --skill groundsocial -a droid",
+          "opencode": "npx skills add ReScienceLab/opc-skills --skill groundsocial -a opencode",
+          "codex": "npx skills add ReScienceLab/opc-skills --skill groundsocial -a codex"
+        },
+        "project": {
+          "claude": "npx skills add ReScienceLab/opc-skills --skill groundsocial",
+          "droid": "npx skills add ReScienceLab/opc-skills --skill groundsocial",
+          "cursor": "npx skills add ReScienceLab/opc-skills --skill groundsocial",
+          "opencode": "npx skills add ReScienceLab/opc-skills --skill groundsocial",
+          "codex": "npx skills add ReScienceLab/opc-skills --skill groundsocial"
+        }
+      },
+      "commands": [
+        "python3 scripts/gs.py platforms",
+        "python3 scripts/gs.py endpoints {platform}",
+        "python3 scripts/gs.py call {endpoint_id} key=value --fields {paths}"
+      ],
+      "links": {
+        "github": "https://github.com/ReScienceLab/opc-skills/tree/main/skills/groundsocial",
+        "docs": "https://groundsocial.dev/docs"
+      }
     }
   ]
 }

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Hermes Startup">
+  <rect width="64" height="64" rx="14" fill="#111827"/>
+  <path d="M20 44V26l12-8 12 8v18" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 36v12" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M26 42l6-6 6 6" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

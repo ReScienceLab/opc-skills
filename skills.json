@@ -538,6 +538,50 @@
       "links": {
         "github": "https://github.com/ReScienceLab/opc-skills/tree/main/skills/archive"
       }
+    },
+    {
+      "name": "hermes-startup",
+      "version": "0.1.0",
+      "description": "Guided path to a first genuine dollar online: a private 10-question intake, three researched business ideas ranked with plain reasons, then one bounded demand test. Use when the user asks how to make their first dollar online, wants business ideas matched to their skills and constraints, or asks for a realistic path to a first paying customer.",
+      "logo": "https://raw.githubusercontent.com/ReScienceLab/opc-skills/main/skill-logos/hermes-startup.svg",
+      "icon": "target",
+      "color": "F59E0B",
+      "triggers": [
+        "first dollar",
+        "make money online",
+        "business ideas",
+        "side hustle",
+        "first customer",
+        "demand test",
+        "solopreneur ideas",
+        "monetize skills"
+      ],
+      "dependencies": {},
+      "auth": {
+        "required": false,
+        "type": null,
+        "keys": []
+      },
+      "install": {
+        "user": {
+          "claude": "npx skills add ReScienceLab/opc-skills --skill hermes-startup -a claude",
+          "droid": "npx skills add ReScienceLab/opc-skills --skill hermes-startup -a droid",
+          "opencode": "npx skills add ReScienceLab/opc-skills --skill hermes-startup -a opencode",
+          "codex": "npx skills add ReScienceLab/opc-skills --skill hermes-startup -a codex"
+        },
+        "project": {
+          "claude": "npx skills add ReScienceLab/opc-skills --skill hermes-startup",
+          "droid": "npx skills add ReScienceLab/opc-skills --skill hermes-startup",
+          "cursor": "npx skills add ReScienceLab/opc-skills --skill hermes-startup",
+          "opencode": "npx skills add ReScienceLab/opc-skills --skill hermes-startup",
+          "codex": "npx skills add ReScienceLab/opc-skills --skill hermes-startup"
+        }
+      },
+      "commands": [],
+      "links": {
+        "github": "https://github.com/ReScienceLab/opc-skills/tree/main/skills/hermes-startup",
+        "docs": "https://hermesstartup.com"
+      }
     }
   ]
 }

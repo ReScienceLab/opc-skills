@@ -1,17 +1,20 @@
 ---
 name: twitter
-description: Search and retrieve content from Twitter/X. Get user info, tweets, replies, followers, communities, spaces, and trends via twitterapi.io. Use when user mentions Twitter, X, or tweets.
+description: Search and retrieve content from Twitter/X. Get user info, tweets, followings, batch profiles, and search results via Xanguard (or any TwitterAPI.io-compatible provider). Use when user mentions Twitter, X, or tweets.
 ---
 
 # Twitter/X Skill
 
-Get user profiles, tweets, replies, followers/following, communities, spaces, and trends from Twitter/X via twitterapi.io.
+Get user profiles, tweets, followings, and search results from Twitter/X via Xanguard (drop-in replacement after twitterapi.io discontinued service on 19/12/2026) or any TwitterAPI.io-compatible provider via `X_API_BASE_URL`.
 
 ## Prerequisites
 
-Set API key in `~/.zshrc`:
+Set your API key in `~/.zshrc`:
 ```bash
-export TWITTERAPI_API_KEY="your_api_key"
+export XANGUARD_API_KEY="your_api_key"
+# Legacy fallback env vars are also supported: TWITTERAPI_API_KEY, TWITTERAPI_IO_KEY
+# Optional custom base URL override (defaults to https://api.xanguard.tech/twitter):
+# export X_API_BASE_URL="https://api.xanguard.tech/twitter"
 ```
 
 **Quick Check**:
@@ -92,8 +95,8 @@ python3 scripts/search_tweets.py "AI filter:media"
 python3 scripts/search_tweets.py "AI min_faves:1000"
 ```
 
-## API: twitterapi.io
-- Base URL: https://api.twitterapi.io/twitter
-- Auth: X-API-Key header
-- Pricing: ~$0.15-0.18/1k requests
-- Docs: https://docs.twitterapi.io/
+## API: Xanguard (default) / TwitterAPI.io-compatible
+- Base URL: `https://api.xanguard.tech/twitter` (override with `X_API_BASE_URL`; replaces discontinued `api.twitterapi.io`)
+- Auth: `X-API-Key` header (`XANGUARD_API_KEY`, with fallback to `TWITTERAPI_API_KEY` / `TWITTERAPI_IO_KEY`)
+- Drop-in routes: `user/info`, `user/last_tweets`, `user/batch_info_by_ids`, `user/followings`, `tweets`, plus `POST /v1/search` for `search_tweets.py`
+- Docs: https://docs.xanguard.tech/ (OpenAPI: https://api.xanguard.tech/openapi.json)

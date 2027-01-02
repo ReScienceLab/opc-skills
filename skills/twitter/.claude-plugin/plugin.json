@@ -1,7 +1,7 @@
 {
   "name": "twitter",
   "version": "1.0.0",
-  "description": "Search and retrieve content from Twitter/X. Get user info, tweets, replies, followers, communities, spaces, and trends via twitterapi.io.",
+  "description": "Search Twitter/X and read profiles, posts, replies, followers, communities and trends with a configured API key.",
   "author": {
     "name": "ReScienceLab"
   },

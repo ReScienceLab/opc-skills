@@ -1,30 +1,50 @@
 #!/usr/bin/env python3
 """
-Twitter API wrapper using twitterapi.io
+Twitter/X API wrapper using Xanguard (drop-in replacement for discontinued twitterapi.io).
 """
+import os
 import urllib.request
 import urllib.parse
 import json
 import sys
 from credential import get_twitter_api_key
 
-API_BASE = "https://api.twitterapi.io/twitter"
+DEFAULT_API_BASE = "https://api.xanguard.tech/twitter"
+API_BASE = (os.environ.get("X_API_BASE_URL") or DEFAULT_API_BASE).rstrip("/")
 
 
 def api_get(endpoint: str, params: dict = None) -> dict:
-    """Make GET request to twitterapi.io"""
+    """Make API request (defaults to Xanguard; supports custom X_API_BASE_URL)."""
     api_key = get_twitter_api_key()
     if not api_key:
-        print("error: TWITTERAPI_API_KEY not set", file=sys.stderr)
+        print("error: XANGUARD_API_KEY (or TWITTERAPI_API_KEY) not set", file=sys.stderr)
         sys.exit(1)
-    
-    url = f"{API_BASE}/{endpoint}"
-    if params:
-        filtered = {k: v for k, v in params.items() if v is not None}
-        if filtered:
-            url += "?" + urllib.parse.urlencode(filtered)
-    
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "X-API-Key": api_key})
+
+    base = (os.environ.get("X_API_BASE_URL") or API_BASE).rstrip("/")
+
+    # Xanguard exposes tweet search at POST /v1/search with the same X-API-Key header.
+    if endpoint == "tweet/advanced_search" and base.startswith("https://api.xanguard.tech"):
+        payload = {"query": (params or {}).get("query", "")}
+        if params and params.get("cursor"):
+            payload["cursor"] = params["cursor"]
+        req = urllib.request.Request(
+            "https://api.xanguard.tech/v1/search",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "User-Agent": "Mozilla/5.0",
+                "X-API-Key": api_key,
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+    else:
+        url = f"{base}/{endpoint}"
+        if params:
+            filtered = {k: v for k, v in params.items() if v is not None}
+            if filtered:
+                url += "?" + urllib.parse.urlencode(filtered)
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "X-API-Key": api_key})
+
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             return json.loads(resp.read().decode())
